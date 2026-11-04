@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwest Arkansas Market | Anabasis Construction</title>
+  <meta name="description" content="Home prices, new-home sizes, Fayetteville building permits and major projects in Northwest Arkansas, from public county and city records.">
+  <link rel="canonical" href="https://anabasisconstruction.com/market.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#6e3220">
+  <style>
+    .mk-controls { display:flex; flex-wrap:wrap; gap:16px; margin:24px 0 8px; }
+    .mk-controls label { display:grid; gap:4px; font-size:.82rem; color:var(--slate-soft); }
+    .mk-controls select { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--slate); }
+    .mk-tw { overflow-x:auto; margin-top:16px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
+    .mk-table { border-collapse:collapse; width:100%; font-size:.92rem; }
+    .mk-table th { text-align:left; font-weight:600; color:var(--slate-soft); font-size:.8rem; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; background:var(--cream); }
+    .mk-table td { padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+    .mk-table tr:last-child td { border-bottom:0; }
+    .mk-table .n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .mk-bar { display:inline-block; height:10px; background:var(--terracotta); border-radius:2px; vertical-align:middle; margin-right:8px; }
+    .mk-note { font-size:.85rem; color:var(--taupe-text); margin-top:12px; max-width:760px; }
+    .mk-note a { color:inherit; }
+    .mk-sec + .mk-sec { margin-top:64px; }
+    .mk-sec h3 { font-family:'Cormorant Garamond',serif; font-size:1.7rem; margin:0 0 6px; }
+    .mk-lead { color:var(--slate-soft); max-width:700px; }
+    .mk-list { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:12px; max-width:760px; }
+    .mk-list li { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; }
+    .mk-list small { color:var(--taupe-text); }
+    .mk-err { padding:16px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Anabasis Construction — home">
+        <img class="brand-logo" src="/images/logo-horizontal.png" alt="Anabasis Construction" width="923" height="120">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="market.html" aria-current="page">Market</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="index.html#contact" class="nav-cta">Schedule a Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="mk-h">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Northwest Arkansas</span>
+          <h2 id="mk-h">What the public records show.</h2>
+          <p class="section-lead">Home prices, new-home sizes, building permits and big local projects, all from county deed records, city permit records and published news. No forecasts and no opinions.</p>
+          <p class="mk-note" id="asof"></p>
+        </div>
+
+        <div id="app"><p class="mk-err">Loading market data…</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Anabasis Construction · Anabasis Construction LLC · Prairie Grove, Arkansas</span>
+      <span class="footer-links"><a href="portal.html">Employee Portal</a><a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    var $ = function (id) { return document.getElementById(id); };
+    var usd = function (v) { return v == null ? '—' : '$' + Math.round(v).toLocaleString('en-US'); };
+    var num = function (v) { return v == null ? '—' : Number(v).toLocaleString('en-US'); };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var link = function (u, t) { return u && /^https:\/\//.test(u) ? '<a href="' + esc(u) + '" rel="noopener" target="_blank">' + esc(t) + '</a>' : ''; };
+
+    fetch('data/market.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () {
+      $('app').innerHTML = '<p class="mk-err">The market data could not be loaded. Please try again later.</p>';
+    });
+
+    function render(D) {
+      var a = D.asof;
+      $('asof').textContent = 'Sales run ' + a.sales_from + ' to ' + a.sales_to + '. Data prepared ' + a.built + '.';
+      var cities = D.prices.map(function (p) { return p.city; });
+      var h = '';
+
+      // 1. Prices
+      h += '<div class="mk-sec"><h3>Home prices by city</h3><p class="mk-lead">Middle price of single-family homes sold in the last year, with the range where the middle half of sales fell. Source: Benton and Washington county deed records, matched to county house records.</p>' +
+        '<div class="mk-tw"><table class="mk-table"><thead><tr><th>City</th><th class="n">Sales</th><th class="n">Middle price</th><th class="n">Middle half of sales</th><th class="n">Per sq ft</th></tr></thead><tbody>' +
+        D.prices.map(function (p) { return '<tr><td>' + esc(p.city) + '<br><small style="color:var(--taupe-text)">' + esc(p.county) + ' Co.</small></td><td class="n">' + num(p.n) + '</td><td class="n">' + usd(p.median) + '</td><td class="n">' + usd(p.p25) + ' – ' + usd(p.p75) + '</td><td class="n">' + usd(p.psf_median) + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="mk-note">Cities with few sales swing more. Sales that covered several parcels at one price were removed.</p></div>';
+
+      // 2. New-home sizes
+      var def = cities.indexOf('Fayetteville') >= 0 ? 'Fayetteville' : cities[0];
+      h += '<div class="mk-sec"><h3>New homes sold, by size</h3><p class="mk-lead">New single-family homes (built within a year of sale) sold since January 2024, grouped by size. Pick a city.</p>' +
+        '<div class="mk-controls"><label>City<select id="sz-city">' + cities.map(function (c) { return '<option' + (c === def ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label></div>' +
+        '<div class="mk-tw"><table class="mk-table"><thead><tr><th>Size (sq ft)</th><th class="n">Homes sold</th><th class="n">Middle sale price</th><th class="n">Per sq ft</th></tr></thead><tbody id="sz-body"></tbody></table></div></div>';
+
+      // 3. Permits
+      var mx = Math.max.apply(null, D.permits.map(function (p) { return p.single; }));
+      h += '<div class="mk-sec"><h3>Fayetteville new-home permits</h3><p class="mk-lead">New residential building permits issued by the City of Fayetteville. The latest year is partial.</p>' +
+        '<div class="mk-tw"><table class="mk-table"><thead><tr><th>Year</th><th>Single-family</th><th class="n">Townhouse</th><th class="n">Two-family</th></tr></thead><tbody>' +
+        D.permits.map(function (p) { return '<tr><td>' + p.year + (p.year === D.permits[D.permits.length - 1].year ? ' (to date)' : '') + '</td><td><span class="mk-bar" style="width:' + Math.round(p.single / mx * 160) + 'px"></span>' + num(p.single) + '</td><td class="n">' + num(p.townhouse) + '</td><td class="n">' + num(p.two_family) + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="mk-note">Source: City of Fayetteville permit map (public).</p></div>';
+
+      // 4. Projects
+      h += '<div class="mk-sec"><h3>Big projects shaping the region</h3><p class="mk-lead">Employers, roads, schools and city plans reported in the news. Status is as reported; items marked “Not confirmed” need a fresh check.</p><ul class="mk-list">' +
+        D.projects.map(function (p) { return '<li><strong>' + esc(p.project) + '</strong><br>' + esc(p.where) + ' · ' + esc(p.type) + ' · ' + esc(p.status) + (p.size && p.size !== 'Not published' ? ' · ' + esc(p.size) : '') + '<br><small>' + link(p.source, 'Source') + '</small></li>'; }).join('') + '</ul></div>';
+
+      // 5. Styles
+      var sc = D.styles.filter(function (s) { return s.kind === 'score'; }), nt = D.styles.filter(function (s) { return s.kind === 'note'; });
+      h += '<div class="mk-sec"><h3>Home style trends</h3><p class="mk-lead">National surveys, not local sales. The architects’ index shows how many more architects reported rising than falling demand (above 0 means rising).</p>' +
+        '<div class="mk-tw"><table class="mk-table"><thead><tr><th>Style (AIA architect survey)</th><th class="n">2024</th><th class="n">2025</th></tr></thead><tbody>' +
+        sc.map(function (s) { return '<tr><td>' + esc(s.style) + '</td><td class="n">' + s.y2024 + '</td><td class="n">' + s.y2025 + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<ul class="mk-list">' + nt.map(function (s) { return '<li><strong>' + esc(s.style) + '.</strong> ' + esc(s.finding) + '<br><small>' + link(s.source, 'Source') + '</small></li>'; }).join('') + '</ul></div>';
+
+      h += '<p class="mk-note" style="margin-top:48px">This page summarizes public records for general information. It is not an appraisal, a price prediction or advice to buy or sell.</p>';
+      $('app').innerHTML = h;
+
+      var drawSizes = function () {
+        var c = $('sz-city').value;
+        var rows = D.sizes.filter(function (s) { return s.city === c; });
+        $('sz-body').innerHTML = rows.map(function (s) {
+          return s.new_sold ? '<tr><td>' + esc(s.band) + '</td><td class="n">' + num(s.new_sold) + '</td><td class="n">' + usd(s.median_sale) + '</td><td class="n">' + usd(s.psf) + '</td></tr>'
+                            : '<tr><td>' + esc(s.band) + '</td><td class="n">0</td><td class="n">—</td><td class="n">—</td></tr>';
+        }).join('');
+      };
+      $('sz-city').addEventListener('change', drawSizes); drawSizes();
+    }
+  })();
+  </script>
+</body>
+</html>
