@@ -100,7 +100,7 @@
 
     function render(D) {
       var a = D.asof;
-      $('asof').textContent = 'Sales run ' + a.sales_from + ' to ' + a.sales_to + '. Data prepared ' + a.built + '.';
+      $('asof').textContent = 'Sales run ' + a.sales_from + ' to ' + a.sales_to + ' for Washington County. Benton County records end 2026-09-08, so Benton cities cover about 10 months. Data prepared ' + a.built + '.';
       var cities = D.prices.map(function (p) { return p.city; });
       var h = '';
 
